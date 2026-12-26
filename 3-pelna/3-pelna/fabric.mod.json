@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "autofarma",
+  "version": "${version}",
+  "name": "Autofarma",
+  "environment": "client",
+  "entrypoints": { "client": ["autofarma.Autofarma"] },
+  "depends": { "minecraft": "1.21.4", "fabricloader": ">=0.16.9", "fabric-api": "*" }
+}
