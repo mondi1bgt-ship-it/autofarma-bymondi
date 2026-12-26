@@ -9,11 +9,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.12' }
       - run: |
+          if ls *.zip >/dev/null 2>&1; then unzip -o '*.zip'; fi
+          f=$(find . -name Trip.java | head -n1)
+          if [ -z "$f" ]; then echo "BRAK Trip.java, w repo sa:"; find . -type f -not -path './.git/*'; exit 1; fi
+          cd "$(dirname "$f")"
           mkdir -p src/main/java/autofarma src/main/resources/assets/autofarma/lang
           cp *.java src/main/java/autofarma/
           cp fabric.mod.json src/main/resources/
           cp pl_pl.json en_us.json src/main/resources/assets/autofarma/lang/
           gradle build
       - uses: actions/upload-artifact@v4
-        with: { name: autofarma, path: build/libs/*.jar }
+        with: { name: autofarma, path: '**/build/libs/*.jar' }
         
